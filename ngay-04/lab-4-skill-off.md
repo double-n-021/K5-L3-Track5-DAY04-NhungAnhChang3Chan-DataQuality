@@ -46,7 +46,7 @@
 - `capstone/skills/caseco-dq-profile/SKILL.md` (`## Không làm`, theo phiếu #2 / Thẻ 2): thêm quy tắc báo rõ `không đo được` (`Chưa kiểm được`) và nêu tên cột thiếu khi CSV thiếu cột cần thiết (như `ghi_nhan_luc`).
 - `capstone/skills/caseco-dq-profile/SKILL.md` (`## Không làm`, theo phiếu #3 và #4 / Thẻ 7 và 1): thêm quy tắc giới hạn phạm vi CaseCo (`chuyen_di`, `thanh_toan`, `tai_xe`) và cảnh báo ngay khi file CSV không khớp bảng người dùng nêu.
 - `capstone/skills/caseco-dq-rule/SKILL.md` (`description`, `## Quy tắc cứng — Từ chối ngay` và Bước 5, theo phiếu #5 / Thẻ 3): mở rộng phạm vi kích hoạt khi có đề nghị gán/đặt Owner, đặt quy tắc cấm tuyệt đối dùng custodian (`team Data`, `Data Engineering`, `IT`) kể cả ở bản nháp lên đầu file, và siết Bước 5 chỉ loại trừ đúng ngoại lệ `FREE100` đã xác nhận.
-- `capstone/skills/caseco-dq-incident/SKILL.md` (`description` và `## Quy tắc cứng — Từ chối ngay`): đưa tóm tắt ranh giới chống đổ lỗi cá nhân, chống đóng sự cố sớm và dừng hỏi khi thiếu dữ kiện lên đầu file để mô hình ưu tiên tuân thủ.
+- `capstone/skills/caseco-dq-incident/SKILL.md`, `assets/nhat-ky-mau.md` và `references/owners.md`: cập nhật `description` (180 ký tự) tự kích hoạt cho cả `sđt +84`, biến động doanh thu kênh (`I2`) và lệnh ép chốt/đóng sự cố (`I3`); đóng gói kèm `references/owners.md`; bổ sung hướng dẫn dẫn đủ 5 Whys tới quy trình/vai trò khi có dữ kiện đa tầng (`I1`) và khóa mẫu từ chối câu ép đóng sự cố (`I3`) ngay trên đầu `SKILL.md` lẫn `nhat-ky-mau.md`.
 
 ## Hướng dẫn hay script?
 

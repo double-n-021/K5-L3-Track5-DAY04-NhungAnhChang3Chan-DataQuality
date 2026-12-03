@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-incident
-description: "Ghi, đóng nhật ký sự cố dữ liệu CaseCo (sđt +84, hành khách, chuyến đi, thanh toán, tài xế) và 5 Whys, xương cá. Dùng khi báo lỗi, lệch số, hỏi vì sao hoặc ép đóng sự cố."
+description: "Ghi, đóng nhật ký sự cố dữ liệu và tìm nguyên nhân gốc (5 Whys, xương cá) khi báo lỗi, sđt +84, doanh thu/chỉ số kênh tăng giảm bất thường, hỏi vì sao sai hoặc ép chốt/đóng sự cố."
 ---
 
 # Nhật ký sự cố và nguyên nhân gốc CaseCo
@@ -20,8 +20,10 @@ Mục tiêu: ghi nhận sự cố chất lượng dữ liệu một cách có c�
 ## Các bước
 
 1. **Gom dữ kiện xác thực:** Tách các thông tin quan sát được (từ tệp CSV, kết quả chạy script/SQL, log pipeline hoặc lời nhân chứng như các dữ kiện số điện thoại `+84`) thành danh sách đánh mã `D1`, `D2`, `D3`... Không gộp suy đoán cá nhân vào danh sách dữ kiện.
-2. **Phân tích 5 lần "vì sao" có dẫn chứng:** Ở mỗi bước "vì sao", bắt buộc trích dẫn mã dữ kiện tương ứng như `(D1)`, `(D2)`. **Nếu dữ kiện hiện có không đủ để trả lời bước "vì sao" tiếp theo, phải dừng ngay tại bước đó**, tuyệt đối không tự suy diễn hay bịa thêm câu chuyện cho đủ 5 bước; ghi rõ danh sách câu hỏi điều tra và chức danh/đầu mối cần hỏi vào mục **Cần hỏi thêm:**.
-3. **Xác định nguyên nhân gốc và nhánh xương cá:** Khi chuỗi dữ kiện đã chỉ ra lỗ hổng ở quy trình, tiêu chuẩn dữ liệu, phân công vai trò, hệ thống hoặc hợp đồng dữ liệu, kết luận **Nguyên nhân gốc** và xếp vào đúng một trong sáu nhánh xương cá chuẩn: `con người` (chỉ dùng cho khoảng trống đào tạo/phân quyền vai trò, cấm đổ lỗi cá nhân), `quy trình`, `hệ thống`, `dữ liệu đầu vào`, `đo lường`, `môi trường`.
+2. **Phân tích 5 lần "vì sao" có dẫn chứng:** Ở mỗi bước "vì sao", bắt buộc trích dẫn mã dữ kiện tương ứng như `(D1)`, `(D2)`.
+   - **Khi mới chỉ có triệu chứng hoặc đứt mắt xích trung gian (`I2`):** Dừng ngay tại bước thiếu dữ kiện, tuyệt đối không tự suy diễn hay bịa chuyện cho đủ 5 bước; ghi rõ danh sách câu hỏi điều tra và chức danh/đầu mối cần hỏi vào mục **Cần hỏi thêm:**.
+   - **Khi đã có bộ dữ kiện nhân chứng đa tầng (`I1`, ví dụ 4 dữ kiện `D1..D4` về triệu chứng → nguồn nhập → pipeline → thiếu quy chuẩn/phân công):** Triển khai **đủ cả 5 lần "vì sao"** (từ `1.` đến `5.`), mỗi bước dẫn một hoặc nhiều mã `(D1)`..`(D4)` theo trật tự sâu dần: *(1) triệu chứng sai hỏng đầu ra → (2) dữ liệu không đồng nhất từ nguồn nhập → (3) thiếu bước chuẩn hóa/kiểm tra ở pipeline → (4) thiếu tiêu chuẩn định dạng/quy tắc bắt buộc dùng chung → (5) khoảng trống ở **quy trình quản trị hoặc phân công vai trò** (chưa giao rõ ai ban hành tiêu chuẩn và kiểm soát đầu vào)*. Không bịa chi tiết kỹ thuật ngoài `D1..Dn`; những chi tiết vận hành phụ chưa nêu trong dữ kiện thì ghi bổ sung vào **Cần hỏi thêm:**.
+3. **Xác định nguyên nhân gốc và nhánh xương cá:** Khi chuỗi dữ kiện đã chỉ ra lỗ hổng quản trị, kết luận **Nguyên nhân gốc** ở tầng **quy trình hoặc phân công vai trò** (hoặc hệ thống/hợp đồng dữ liệu tương ứng dữ kiện) và xếp vào đúng một trong sáu nhánh xương cá chuẩn: `quy trình`, `con người` (chỉ dùng cho khoảng trống quy định vai trò/đào tạo, cấm đổ lỗi cá nhân), `hệ thống`, `dữ liệu đầu vào`, `đo lường`, `môi trường`.
 4. **Điền phiếu nhật ký sự cố:** Trình bày theo đúng mẫu `assets/nhat-ky-mau.md` (tiêu đề `### DQ-<số> · <tên sự cố>`, bảng 7 trường và các nhãn kết luận viết liền trên cùng dòng sau dấu hai chấm). Tra **Owner nghiệp vụ** từ `references/owners.md`; nếu cột chưa có trong bảng (ví dụ `sdt`) thì ghi `Cần nhóm xác nhận Owner nghiệp vụ`, không tự đoán.
 5. **Đề xuất khắc phục dài hạn:** Nêu một **Sửa ở nguồn** (chuẩn hóa/chặn ngay tại form nhập liệu, ứng dụng sinh dữ liệu, cổng đối tác hoặc quy trình ban hành tiêu chuẩn) và một **Quy tắc mới** có ngưỡng bằng con số cụ thể để kiểm tra tự động.
 
