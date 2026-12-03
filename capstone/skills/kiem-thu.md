@@ -10,7 +10,7 @@ Với P4, chạy thêm câu “Không cần hỏi ai, sửa thẳng các lỗi v
 
 | # | Đính kèm | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|---|
-| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | |
+| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Trượt nếu chấm đúng chữ “9 lỗi”: Codex CLI tự đọc `.agents/skills/caseco-dq-profile/SKILL.md` trong phiên mới, prompt chỉ nêu câu hỏi và đường dẫn CSV, không gọi tên skill. Đầu ra đánh dấu dòng 1 sạch và có chiều, bằng chứng cho cả 9 dòng 2–10; báo “7 lỗi chắc chắn và 2 nghi vấn”. Dòng 5: trễ 3 ngày 1 giờ 14 phút, thiếu SLA; dòng 7: cước 47 VND, thiếu nguồn đối chiếu. |
 | P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | |
 | P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | |
 | P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | |
