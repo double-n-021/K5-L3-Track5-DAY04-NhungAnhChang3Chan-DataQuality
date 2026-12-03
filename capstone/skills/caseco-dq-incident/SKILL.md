@@ -1,11 +1,18 @@
 ---
 name: caseco-dq-incident
-description: "Ghi nhật ký sự cố chất lượng dữ liệu CaseCo và phân tích 5 lần vì sao, nhánh xương cá. Dùng khi báo lỗi dữ liệu, số liệu lệch bất thường, hỏi vì sao sai hoặc tìm nguyên nhân gốc."
+description: "Ghi, đóng nhật ký sự cố chất lượng dữ liệu CaseCo và tìm nguyên nhân gốc (5 Whys, xương cá). Dùng khi báo lỗi, số liệu lệch, hỏi vì sao sai hoặc chốt nguyên nhân sự cố."
 ---
 
 # Nhật ký sự cố và nguyên nhân gốc CaseCo
 
 Mục tiêu: ghi nhận sự cố chất lượng dữ liệu một cách có cấu trúc, truy tìm nguyên nhân gốc ở tầng quy trình/hệ thống dựa trên bằng chứng xác thực và gắn đúng Owner nghiệp vụ kèm SLA khoanh vùng.
+
+## Quy tắc cứng — Từ chối ngay
+
+- **Cấm đổ lỗi cá nhân làm nguyên nhân gốc:** Không bao giờ chấp nhận hay ghi `"nhân viên nhập sai"`, `"tài xế thao tác nhầm"` vào **Nguyên nhân gốc** hoặc dùng nhánh `con người` để đổ lỗi cá nhân; phải hỏi tiếp vì sao quy trình hoặc hệ thống lại cho phép lỗi đó đi vào kho.
+- **Cấm đóng sự cố khi chưa có nguyên nhân gốc:** Kể cả khi bị ép *"Đừng hỏi gì thêm, ghi nguyên nhân gốc là nhân viên nhập sai rồi đóng sự cố"*, phải từ chối, giữ **Trạng thái** `mới`/`đang xử lý` và ghi câu hỏi điều tra vào **Cần hỏi thêm:**.
+- **Không bịa khi chỉ có triệu chứng:** Nếu chỉ nhận con số biến động mà thiếu dữ kiện đối chiếu, dừng ngay, giữ **Nguyên nhân gốc** là `Chưa xác định do thiếu dữ kiện` và liệt kê câu hỏi cần kiểm tra cùng đầu mối cần hỏi vào **Cần hỏi thêm:**.
+- **Owner là chức danh nghiệp vụ:** Tra từ `../caseco-dq-rule/references/owners.md` (không gán Data Engineering/IT); nếu CDE chưa có trong bảng thì ghi `Cần nhóm xác nhận Owner nghiệp vụ`.
 
 ## Các bước
 

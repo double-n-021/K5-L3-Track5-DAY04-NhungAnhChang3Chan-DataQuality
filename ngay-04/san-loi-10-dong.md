@@ -1,4 +1,4 @@
-# Phiếu săn lỗi · 10 dòng · Chu trình 1 · Nhóm …
+# Phiếu săn lỗi · 10 dòng · Chu trình 1 · Nhóm NhungAnhChang3Chan
 
 > File: `du-lieu/chuyen_di_10_dong.csv`. Làm theo cặp trong 8 phút, rồi đổi phiếu với cặp bên cạnh để chấm chéo.
 > Mỗi dòng ghi đúng một trong ba chữ: **Lỗi** (chắc chắn sai theo một quy tắc đã biết), **Nghi vấn** (bất thường, cần nghiệp vụ xác nhận), **Sạch**.
@@ -18,5 +18,5 @@
 | 9 | CX1009 | Lỗi | Nhất quán | `ket_thuc_luc=22/12 09:05` sau `ghi_nhan_luc=22/11 09:06`. | Data Science |
 | 10 | CX1010 | Lỗi | Hợp lệ | `gia_cuoc_vnd=-45000` nằm ngoài miền cước không âm. | Tài chính |
 
-**Cặp chấm chéo là:** …
-**Một dòng hai cặp ghi khác nhau, và nhóm chốt thế nào:** …
+**Cặp chấm chéo là:** Đối chiếu chéo giữa cặp 1 (@thbao4545, @double-n-021) và cặp 2 (@Hung-341, @Jay-Gabriel)
+**Một dòng hai cặp ghi khác nhau, và nhóm chốt thế nào:** Ở dòng 5 (`CX1005` trễ 3 ngày 1 giờ 14 phút) và dòng 7 (`CX1007` giá `47` VND), một cặp cân nhắc xếp vào `Lỗi` (Kịp thời / Chính xác), cặp còn lại xếp `Nghi vấn`; cả nhóm thống nhất chốt `Nghi vấn` cho cả hai dòng vì chưa có ngưỡng SLA chính thức từ Owner và chưa có bảng nguồn đối chiếu cước/đơn vị.
