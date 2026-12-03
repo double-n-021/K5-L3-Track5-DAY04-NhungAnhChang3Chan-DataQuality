@@ -45,8 +45,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 ### @Hung-341
 
 - **Họ và tên · MSSV:** Lê Gia Hưng · 2A202603706
-- **Phần tôi đã đóng góp:** (cập nhật sau khi hoàn thành Gói Member C)
-- **Điều tôi học được:** (cập nhật sau buổi học và trước Ngày 5)
+- **Phần tôi đã đóng góp:** Đảm nhận vị trí `Member C`: xây dựng Skill 3 `caseco-dq-incident` (chuẩn hóa quy trình 5 Whys dẫn dữ kiện `D1..Dn`, phân tầng 3 mức sự cố kèm SLA giờ, chặn bẫy đổ lỗi cá nhân và chống ép đóng sự cố sớm), điều tra và lập biên bản sự cố nghiêm trọng nhất tuần 48 (`DQ-1` sai đơn vị `nghin_VND` từ đối tác `HK02`) trong `ngay-04/nhat-ky-su-co.md`, thiết kế 2 thẻ quy tắc `DQ-R05` và `DQ-R06` cho CDE `chuyen_di.tai_xe_id` trong `capstone/chat-luong/quy-tac-cde.md`, đồng thời xây dựng bảng SLA (`capstone/chat-luong/sla.csv`) và Hợp đồng chất lượng dữ liệu chuẩn ODCS (`capstone/chat-luong/hop-dong-chat-luong.md`).
+- **Điều tôi học được:** Nắm vững cách phân biệt triệu chứng bề mặt với nguyên nhân gốc ở tầng quy trình/hệ thống khi phân tích sự cố dữ liệu (không dừng ở lỗi con người và biết dừng hỏi thêm khi thiếu dữ kiện); hiểu rõ vì sao kiểm tra schema/kiểu dữ liệu đơn thuần như `dbt model contract` không bắt được lỗi đổi đơn vị tiền tệ (`VND` sang `nghin_VND`) mà bắt buộc phải kết hợp miền giá trị, đối chiếu liên bảng và SLA hành động (`chặn`/`cách ly`/`cảnh báo`) tương xứng mức độ ảnh hưởng tới quyết định kinh doanh.
 
 ### @Jay-Gabriel
 
