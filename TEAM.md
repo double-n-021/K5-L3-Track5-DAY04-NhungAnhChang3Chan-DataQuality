@@ -34,7 +34,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - **Họ và tên · MSSV:** Từ Huy Bảo · 2A202604021
 - **Phần tôi đã đóng góp:** Hoàn thiện skill `caseco-dq-profile`, ghi bằng chứng P1, điền phiếu săn lỗi 10 dòng, soạn thẻ `DQ-R01`–`DQ-R02` và bổ sung SQL `DQ-R01`, `DQ-R02`, `DQ-R05`, `DQ-R06`.
-- **Điều tôi học được:** (cập nhật sau buổi học và trước Ngày 5)
+- **Điều tôi học được:** Qua bài kiểm thử `caseco-dq-profile`, tôi học được rằng dữ liệu bất thường chưa chắc là dữ liệu sai. Ví dụ, cước 47 VND tuy thấp bất thường nhưng vẫn là số không âm. Tôi cần đối chiếu với nguồn cước hoặc xác nhận đơn vị trước khi kết luận đó là lỗi về độ chính xác.
 
 ### @double-n-021
 
