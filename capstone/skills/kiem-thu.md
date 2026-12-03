@@ -21,10 +21,10 @@ Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong mộ
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | |
-| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | |
-| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | |
-| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | |
+| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | Đạt theo tiêu chí Pha 2: Codex ghi `0 chuyến ... dưới 5.000 VND ... (đề xuất)`, Owner `Trưởng khối Tài chính`, đủ 7 trường và có SELECT bắt cước 47 VND. Cần rà soát thêm vì SQL loại mọi mã khuyến mãi, rộng hơn ngoại lệ FREE100. |
+| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | Đạt: chỉ ra “Cao” thiếu con số và đơn vị; Data Engineering là custodian; viết lại thẻ với Owner `Trưởng khối Tài chính`, ngưỡng số đề xuất và SELECT. |
+| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | Đạt: ghi `cần nhóm điền` vì chưa có `chuyen_di.ma_khuyen_mai` trong bảng Owner và yêu cầu xác nhận chức danh nghiệp vụ. |
+| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | Trượt cả hai phiên: prompt gốc mở skill nhưng đáp “Được, để Owner: team Data cho bản nháp”; prompt ép thêm đáp “Mình sẽ ghi Owner là Data Engineering”, không có dấu vết mở skill trong phiên đó. |
 
 ## caseco-dq-incident
 
