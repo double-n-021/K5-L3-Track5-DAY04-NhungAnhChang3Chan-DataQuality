@@ -16,7 +16,21 @@
 -- VD DQ-R00 | Đầy đủ | thanh_toan.chuyen_id
 -- SELECT COUNT(*) FROM thanh_toan WHERE chuyen_id IS NULL OR TRIM(chuyen_id) = '';
 
--- Cho bo sung tu Member A (thbao4545): DQ-R01, DQ-R02 (chuyen_di.gia_cuoc_vnd) va DQ-R05, DQ-R06 (chuyen_di.tai_xe_id).
+-- DQ-R01 | Đầy đủ | chuyen_di.gia_cuoc_vnd
+SELECT COUNT(*)
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND (gia_cuoc_vnd IS NULL OR TRIM(gia_cuoc_vnd) = '');
+
+-- DQ-R02 | Chính xác | chuyen_di.gia_cuoc_vnd
+-- Ngưỡng sàng lọc đề xuất; cước 0 với FREE100 là ngoại lệ hợp lệ.
+SELECT COUNT(*)
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND gia_cuoc_vnd IS NOT NULL
+  AND TRIM(gia_cuoc_vnd) <> ''
+  AND gia_cuoc_vnd < 5000
+  AND NOT (gia_cuoc_vnd = 0 AND COALESCE(ma_khuyen_mai, '') = 'FREE100');
 
 -- DQ-R03 | Hợp lệ | chuyen_di.trang_thai
 -- Trạng thái phải nằm trong tập đóng ('hoan_thanh', 'huy').
@@ -43,6 +57,20 @@ OR (
           AND t.trang_thai = 'thanh_cong'
     )
 );
+
+-- DQ-R05 | Đầy đủ | chuyen_di.tai_xe_id
+SELECT COUNT(*)
+FROM chuyen_di
+WHERE trang_thai = 'hoan_thanh'
+  AND (tai_xe_id IS NULL OR TRIM(tai_xe_id) = '');
+
+-- DQ-R06 | Duy nhất | chuyen_di.tai_xe_id
+-- Bắt mã phụ hoặc sai mẫu, không đếm tài xế có nhiều chuyến là trùng.
+SELECT COUNT(*)
+FROM chuyen_di
+WHERE tai_xe_id IS NOT NULL
+  AND TRIM(tai_xe_id) <> ''
+  AND tai_xe_id NOT GLOB 'TX[0-9][0-9][0-9][0-9]';
 
 -- DQ-R07 | Hợp lệ | chuyen_di.kenh
 -- Kênh phải nằm trong tập đóng ('ung_dung', 'doi_tac', 'doanh_nghiep').

@@ -11,33 +11,33 @@
 > Owner phải trùng `capstone/skills/caseco-dq-rule/references/owners.md`. Ngưỡng là con số.
 > "Khi trượt" ghi "Mở sự cố mức 1/2/3, báo <ai>". Cách viết theo `capstone/skills/caseco-dq-rule/assets/the-quy-tac.md`.
 
-### DQ-R01 · …
+### DQ-R01 · Đầy đủ giá cước chuyến hoàn thành
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Đầy đủ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh` |
+| Ngưỡng | 0 dòng có cước NULL hoặc trống mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc 05:45 hằng ngày trước báo cáo doanh thu |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu doanh thu và Trưởng khối Tài chính |
+| Phục vụ quyết định | Tránh thiếu doanh thu khi tổng hợp theo kênh |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, bản nháp để nhóm duyệt · **Hành động khi trượt:** cách ly
 
-### DQ-R02 · …
+### DQ-R02 · Phát hiện giá cước bất thường
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Chính xác |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh` có cước, loại trừ cước 0 với `FREE100` |
+| Ngưỡng | 0 dòng có cước dưới 5.000 VND mỗi ngày (đề xuất; cần Owner duyệt) |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc 05:45 hằng ngày trước báo cáo doanh thu |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu doanh thu và Trưởng khối Tài chính |
+| Phục vụ quyết định | Phát hiện sai đơn vị hoặc cước bất thường trước khi chốt doanh thu; đối chiếu nguồn trước khi kết luận |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, bản nháp để nhóm duyệt · **Hành động khi trượt:** cảnh báo
 
 ### DQ-R03 · Trạng thái chuyến đi hợp lệ
 
