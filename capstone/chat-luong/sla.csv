@@ -1,1 +1,13 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,0 dòng chuyến hoàn thành thiếu gia_cuoc_vnd,chan,1,Trưởng khối Tài chính,2,"Trưởng khối Vận hành, Steward dữ liệu doanh thu"
+DQ-R02,chuyen_di.gia_cuoc_vnd,Chính xác,"0 dòng giá cước âm hoặc dưới 5.000 VND (trừ chuyến có mã FREE100)",cach_ly,2,Trưởng khối Tài chính,8,"Steward dữ liệu doanh thu, Nhóm Khoa học dữ liệu"
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,"0 dòng ngoài tập ('hoan_thanh', 'huy')",chan,1,Trưởng khối Vận hành,2,"Trưởng khối Tài chính, Trưởng nhóm Phân tích kinh doanh"
+DQ-R04,chuyen_di.trang_thai,Nhất quán,0 dòng chuyến hoàn thành sai thứ tự thời gian hoặc hủy nhưng có thanh toán thành công,cach_ly,2,Trưởng khối Vận hành,8,"Steward dữ liệu chuyến đi, Nhóm Khoa học dữ liệu"
+DQ-R05,chuyen_di.tai_xe_id,Đầy đủ,0 dòng chuyến hoàn thành thiếu tai_xe_id mỗi ngày,cach_ly,2,Trưởng nhóm Quản lý tài xế,8,"Steward dữ liệu tài xế, Trưởng khối Vận hành, Nhóm Khoa học dữ liệu"
+DQ-R06,chuyen_di.tai_xe_id,Duy nhất,0 dòng sai chuẩn TX kèm 4 chữ số hoặc có hậu tố trùng -B mỗi ngày,canh_bao,2,Trưởng nhóm Quản lý tài xế,8,"Steward dữ liệu tài xế, Trưởng khối Vận hành, Nhóm Khoa học dữ liệu"
+DQ-R07,chuyen_di.kenh,Hợp lệ,"0 dòng ngoài tập ('ung_dung', 'doi_tac', 'doanh_nghiep')",chan,1,Trưởng Marketing,2,"Trưởng khối Tài chính, Trưởng nhóm Phân tích kinh doanh"
+DQ-R08,thanh_toan.so_tien,Chính xác,"0 dòng thanh toán thành công có so_tien <= 0 hoặc dưới 5.000 VND (trừ khuyến mãi hợp lệ)",chan,1,Trưởng khối Tài chính,2,"Giám đốc Kinh doanh, Trưởng Marketing"
+DQ-R09,thanh_toan.so_tien,Nhất quán,0 dòng thanh toán thành công lệch gia_cuoc_vnd quá 1.000 VND,cach_ly,2,Trưởng khối Tài chính,8,"Steward dữ liệu doanh thu, Trưởng khối Vận hành"
+DQ-R10,thanh_toan.don_vi,Hợp lệ,0 dòng có don_vi khác 'VND',chan,1,Trưởng khối Tài chính,2,"Giám đốc Kinh doanh, Trưởng Marketing, Trưởng đội tích hợp đối tác"
+DQ-R11,chuyen_di.ghi_nhan_luc,Kịp thời,"<= 5% chuyến/ngày vào kho trễ quá 2 giờ và 0 dòng vượt thời điểm trích",canh_bao,3,Trưởng khối Vận hành,24,"Steward dữ liệu chuyến đi, Trưởng Data Engineering"
+DQ-R12,chuyen_di.chuyen_id,Duy nhất,0 dòng trùng mã chuyen_id,cach_ly,2,Trưởng khối Vận hành,8,"Trưởng khối Tài chính, Steward dữ liệu chuyến đi"
