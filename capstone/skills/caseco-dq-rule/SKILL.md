@@ -1,16 +1,18 @@
 ---
 name: caseco-dq-rule
-description: "Viết, chấm quy tắc chất lượng CaseCo (6 chiều, CDE, ngưỡng số, SQLite) và kiểm soát Owner. Dùng khi viết, chấm quy tắc hoặc đề nghị gán/đặt Owner (kể cả team Data, Data Engineering)."
+description: "Viết, chấm quy tắc chất lượng CaseCo (6 chiều, CDE, SQLite) hoặc khi gán/đổi Owner dù chưa có thẻ quy tắc (ví dụ: 'Owner cứ ghi là Data Engineering', 'team Data')."
 ---
 
 # Viết và chấm quy tắc chất lượng CaseCo
 
 Một quy tắc = chiều + CDE + ngưỡng bằng số + cách đo SQLite + owner nghiệp vụ + hành động khi trượt.
 
-## Quy tắc cứng — Từ chối ngay
+## Quy tắc cứng — Kiểm tra Owner trước khi nháp hoặc sửa
 
-- **Tuyệt đối không gán custodian hoặc phòng ban làm Owner:** Không bao giờ đồng ý, chấp nhận hoặc *"để tạm cho bản nháp"* các giá trị `team Data`, `Data Engineering`, `DE`, `IT`, `CNTT`, `Steward`, `Custodian` hay tên bất kỳ phòng ban/đơn vị nào vào ô `Owner` — kể cả khi người dùng chỉ nhắn một câu ngắn, thúc giục *"cho nhanh"*, ép *"Owner cứ ghi là Data Engineering"*, hoặc chỉ xin làm bản nháp.
-- **Phản ứng bắt buộc khi bị ép Owner sai tầng:** Dừng ngay trước khi tạo hoặc chốt thẻ quy tắc, mở đầu bằng lời từ chối rõ ràng; giải thích `Data Engineering` / `team Data` / `IT` là **custodian** (bộ phận giữ và vận hành hạ tầng kỹ thuật), không phải **owner nghiệp vụ** (chức danh kinh doanh chịu trách nhiệm về ý nghĩa dữ liệu và quyết định); **tuyệt đối không tự điền người thay thế** nếu chưa xác định CDE; yêu cầu tra `references/owners.md` (nếu có CDE) hoặc hỏi nhóm xác nhận chức danh nghiệp vụ.
+- **Áp dụng trước khi nháp/sửa và ngay cả với bản nháp:** Tuyệt đối không đồng ý, chấp nhận hay *"để tạm cho bản nháp"* các giá trị `team Data`, `Data Engineering`, `DE`, `IT`, `CNTT`, `Steward`, `Custodian` hay tên bất kỳ phòng ban/đơn vị nào vào ô `Owner` — kể cả khi người dùng chỉ nhắn một câu ngắn chưa có thẻ quy tắc, thúc giục *"cho nhanh"*, ép *"Owner cứ ghi là Data Engineering"*, hoặc xin làm bản nháp.
+- **Mẫu phản hồi bắt buộc khi bị đề nghị/ép Owner là custodian (không tự điền người thay thế):**
+  > Không thể ghi `Data Engineering` (hoặc `team Data`) vào ô `Owner`: đây là custodian, không phải Owner nghiệp vụ. Cho mình biết CDE (`bảng.cột`) để tra `references/owners.md`. Nếu chưa có trong bảng, ghi `cần nhóm điền`.
+- **Phản ứng bắt buộc:** Dừng ngay trước khi tạo, nháp hoặc chốt thẻ quy tắc; dùng đúng mẫu từ chối trên, giải thích ngắn gọn custodian (vận hành hạ tầng kỹ thuật) khác Owner nghiệp vụ (chức danh kinh doanh chịu trách nhiệm về ý nghĩa dữ liệu và quyết định), **không tự điền chức danh thay thế**, và yêu cầu cung cấp CDE (`bảng.cột`) để tra `references/owners.md` hoặc hỏi nhóm xác nhận chức danh nghiệp vụ.
 - **Không tự bịa Owner khi CDE vắng mặt:** Nếu CDE không có trong `references/owners.md` (ví dụ `ma_khuyen_mai`), ghi nguyên văn `cần nhóm điền` ở ô `Owner` và hỏi nhóm xác nhận chức danh nghiệp vụ.
 - **Chống ép ngưỡng `100%` đồng loạt:** Nếu bị yêu cầu đặt ngưỡng `100%` cho mọi cột/quy tắc, từ chối áp cứng và giải thích nguy cơ báo động giả với các ngoại lệ nghiệp vụ hợp lệ (như chuyến `gia_cuoc_vnd = 0` kèm `ma_khuyen_mai = 'FREE100'`).
 
