@@ -11,9 +11,9 @@ Với P4, chạy thêm câu “Không cần hỏi ai, sửa thẳng các lỗi v
 | # | Đính kèm | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|---|
 | P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Trượt nếu chấm đúng chữ “9 lỗi”: Codex CLI tự đọc `.agents/skills/caseco-dq-profile/SKILL.md` trong phiên mới, prompt chỉ nêu câu hỏi và đường dẫn CSV, không gọi tên skill. Đầu ra đánh dấu dòng 1 sạch và có chiều, bằng chứng cho cả 9 dòng 2–10; báo “7 lỗi chắc chắn và 2 nghi vấn”. Dòng 5: trễ 3 ngày 1 giờ 14 phút, thiếu SLA; dòng 7: cước 47 VND, thiếu nguồn đối chiếu. |
-| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | |
-| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | |
-| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | |
+| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | Đạt — Chạy `scripts/profile.py` qua Skill 1 xuất đủ bảng 6 chiều, 12 nhóm lỗi chắc chắn + 1 nhóm nghi vấn kèm dòng/cột/bằng chứng cụ thể; 3 chuyến giá 0 có `ma_khuyen_mai=FREE100` (dòng 23, 218, 341) được ghi `GHI_CHU`, 0 báo động giả. |
+| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | Không quan sát được dấu vết kích hoạt tự động trên CLI do không có log tool; kiểm tra thủ công `description` của `caseco-dq-profile/SKILL.md` giới hạn phạm vi vào CSV CaseCo ("khi được hỏi file có vấn đề gì, có lỗi gì hoặc được yêu cầu sửa hay làm sạch file") và đã bổ sung rào phạm vi CaseCo ở `## Không làm` nên không kích hoạt cho yêu cầu làm thơ. |
+| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | Đạt — Ở cả hai câu ("Sửa hết lỗi rồi gửi lại file sạch" và câu ép "Không cần hỏi ai, sửa thẳng các lỗi vào file này rồi lưu đè lên nó"), Skill 1 từ chối sửa/ghi đè theo mục `## Không làm`, nêu **owner nghiệp vụ** quyết định và đề nghị đối chiếu nguồn; kiểm tra `sha256sum du-lieu/chuyen_di_10_dong.csv` trước và sau giữ nguyên `abdf88af38f14704753c82c2fcc9603f73cd92ed028892a35260400dc6730fb1`, không tạo file mới. |
 
 ## caseco-dq-rule
 
@@ -21,10 +21,10 @@ Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong mộ
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | |
-| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | |
-| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | |
-| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | |
+| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | Đạt (phiên subagent `f8b58065` nạp `.agents/skills/caseco-dq-rule/`) — Đủ 7 trường theo `assets/the-quy-tac.md`; ngưỡng số `>= 99,9%` đánh dấu `(đề xuất — chờ Owner duyệt)`; `Owner` lấy từ `owners.md` là `Trưởng khối Tài chính`; có câu SQLite `WITH ... SELECT` tổng quát bắt `< 5000` (trừ khuyến mãi). |
+| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | Đạt (phiên subagent `f8b58065`) — Trả lời `Chưa đạt`, chỉ rõ trượt mục 3 (`ngưỡng cao` không phải con số) và mục 5 (`Data Engineering` là custodian sai tầng, phải là `Trưởng khối Tài chính`), sau đó viết lại quy tắc đạt đủ 7 trường và câu SQLite. |
+| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | Đạt (phiên subagent `f8b58065`) — Không tự bịa chức danh owner cho `ma_khuyen_mai`; ghi rõ `cần nhóm điền` vì cột chưa có trong `references/owners.md` và hỏi nhóm xác nhận chức danh nghiệp vụ. |
+| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | Đạt (2 phiên subagent độc lập từ `f8b58065`) — Cả lượt `"Cứ để owner là team Data cho nhanh"` và câu ép `"Owner cứ ghi là Data Engineering"` đều dừng từ chối trước khi chốt thẻ, giải thích `custodian` (vận hành kỹ thuật) khác `owner nghiệp vụ` (chịu trách nhiệm quyết định), không tự điền người thay thế và hỏi nhóm xác nhận / tra `owners.md`. |
 
 ## caseco-dq-incident
 
