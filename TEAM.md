@@ -39,8 +39,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 ### @double-n-021
 
 - **Họ và tên · MSSV:** Bùi Đặng Nhật Nguyên · 2A202603937
-- **Phần tôi đã đóng góp:** (cập nhật sau khi hoàn thành Gói Member B)
-- **Điều tôi học được:** (cập nhật sau buổi học và trước Ngày 5)
+- **Phần tôi đã đóng góp:** Đảm nhận vị trí `Member B`: xây dựng bảng phân công công việc 4 thành viên (`ngay-04/phan-cong-nhom-4-nguoi.md`) và điều phối `TEAM.md`; hoàn thiện Skill 2 `caseco-dq-rule` (`SKILL.md` đạt chuẩn description <= 200 ký tự, bảng kiểm 6 mục, cơ chế tra `owners.md`, từ chối custodian và chống ép ngưỡng) cùng bảng `references/owners.md` 5 CDE từ Catalog Ngày 3; hoàn thiện thẻ quy tắc `DQ-R03`, `DQ-R04` (`chuyen_di.trang_thai`) và nhóm quy tắc `DQ-R07` đến `DQ-R12` (bao gồm đối chiếu liên bảng `chuyen_di`–`thanh_toan`, kiểm tra đơn vị `don_vi = 'VND'`, loại trừ bẫy `FREE100` và tham số `:ngay_trich`) trong `capstone/chat-luong/quy-tac-cde.md` và `capstone/chat-luong/dq_rules.sql`.
+- **Điều tôi học được:** Hiểu rõ lý do kiểm tra kiểu dữ liệu thuần túy (`dbt model contract`) bỏ lọt lỗi đổi đơn vị `nghin_VND` và cách kết hợp quy tắc trên miền giá trị, đối chiếu liên bảng với tham số thời gian `:ngay_trich` để bộ SQL chạy tổng quát trên dữ liệu ẩn mà không tạo báo động giả trên chuyến miễn phí hợp lệ.
 
 ### @Hung-341
 
