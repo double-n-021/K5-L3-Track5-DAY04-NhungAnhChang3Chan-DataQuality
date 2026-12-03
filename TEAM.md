@@ -33,7 +33,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 ### @thbao4545
 
 - **Họ và tên · MSSV:** Từ Huy Bảo · 2A202604021
-- **Phần tôi đã đóng góp:** (cập nhật sau khi hoàn thành Gói Member A)
+- **Phần tôi đã đóng góp:** Hoàn thiện skill `caseco-dq-profile`, ghi bằng chứng P1, điền phiếu săn lỗi 10 dòng, soạn thẻ `DQ-R01`–`DQ-R02` và bổ sung SQL `DQ-R01`, `DQ-R02`, `DQ-R05`, `DQ-R06`.
 - **Điều tôi học được:** (cập nhật sau buổi học và trước Ngày 5)
 
 ### @double-n-021
