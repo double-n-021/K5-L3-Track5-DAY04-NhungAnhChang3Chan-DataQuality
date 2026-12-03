@@ -13,7 +13,7 @@
 | 1 | double-n-021 | | | Chưa chốt vị trí (nhận một trong bốn gói Member A/B/C/D trong ngay-04/phan-cong-nhom-4-nguoi.md) |
 | 2 | Hung-341 | | | Chưa chốt vị trí (nhận một trong bốn gói Member A/B/C/D trong ngay-04/phan-cong-nhom-4-nguoi.md) |
 | 3 | Jay-Gabriel | | | Chưa chốt vị trí (nhận một trong bốn gói Member A/B/C/D trong ngay-04/phan-cong-nhom-4-nguoi.md) |
-| 4 | thbao4545 | | | Chưa chốt vị trí (nhận một trong bốn gói Member A/B/C/D trong ngay-04/phan-cong-nhom-4-nguoi.md) |
+| 4 | thbao4545 | | | Member A |
 
 ## Vai trong ba chu trình và Lab 4
 
