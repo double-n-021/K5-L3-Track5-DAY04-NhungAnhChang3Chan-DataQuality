@@ -21,9 +21,15 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 | Chính xác | Giá trị có phản ánh đúng thực tế? | So `gia_cuoc_vnd` với nguồn cước hoặc giao dịch cùng `chuyen_id` nếu biết hai giá trị phải bằng nhau. Cước khác thường như 47 VND là nghi vấn về đơn vị hoặc số tiền cho đến khi có nguồn xác nhận. |
 | Đầy đủ | Trường bắt buộc có giá trị không? | Với chuyến `hoan_thanh`, kiểm tra `tai_xe_id`, `ket_thuc_luc`, `gia_cuoc_vnd` có trống không. Không áp điều kiện đó cho chuyến `huy`. |
 | Nhất quán | Các giá trị liên quan có mâu thuẫn không? | Với chuyến hoàn thành, kiểm tra `dat_luc ≤ ket_thuc_luc ≤ ghi_nhan_luc`; trích cả hai mốc mâu thuẫn. Khi có cả hai bảng, tìm `chuyen_id` thanh toán không có trong bảng chuyến và kiểm tra phạm vi trích xuất trước khi kết luận. |
-| Kịp thời | Dữ liệu đến đủ sớm để dùng không? | Tính độ trễ `ghi_nhan_luc - ket_thuc_luc` cho chuyến hoàn thành có mốc hợp lệ. So với SLA đã biết; nếu chưa có SLA, ghi độ trễ bất thường và xin owner xác nhận, không tự đặt ngưỡng. |
+| Kịp thời | Dữ liệu đến đủ sớm để dùng không? | Tính độ trễ `ghi_nhan_luc - ket_thuc_luc` cho chuyến hoàn thành có mốc hợp lệ. So với SLA đã được duyệt; nếu chưa có, báo độ trễ quan sát được và có thể đánh giá riêng theo đề xuất bên dưới, không gọi đó là vi phạm SLA thực tế. |
 | Duy nhất | Mỗi khóa có đại diện đúng một bản ghi không? | Tìm trùng `chuyen_id` trong bảng chuyến đi và `thanh_toan_id` trong bảng thanh toán. Không coi nhiều thanh toán cùng `chuyen_id` là trùng khóa. |
 | Hợp lệ | Giá trị có đúng kiểu, định dạng hoặc miền cho phép không? | Kiểm `tai_xe_id` theo dạng `TX` + bốn chữ số; `kenh` thuộc `ung_dung`, `doi_tac`, `doanh_nghiep`; kiểm mốc thời gian đọc được, cước không âm. Cước 0 có `ma_khuyen_mai=FREE100` không phải lỗi. Cước 0 không rõ khuyến mãi cần xác minh thay vì tự kết luận. |
+
+## SLA ghi nhận chuyến hoàn thành (đề xuất, chưa được duyệt)
+
+- **Mục tiêu:** Ít nhất 99% chuyến `hoan_thanh` được ghi nhận trong vòng 24 giờ kể từ `ket_thuc_luc`. Một chuyến trễ khi `ghi_nhan_luc - ket_thuc_luc` lớn hơn 24 giờ; đúng 24 giờ vẫn đúng hạn.
+- **Cách đo:** Nhóm theo ngày `ket_thuc_luc` và chỉ chấm sau khi mọi chuyến của ngày đó đã có đủ 24 giờ. Báo số chuyến đúng hạn, số chuyến trễ và mẫu số. Nếu có danh sách chuyến hoàn thành độc lập, tính chuyến chưa được ghi nhận sau hạn vào số trễ. Nếu chỉ có CSV đã giao, ghi rõ tỷ lệ chỉ tính trên chuyến quan sát được; báo riêng các dòng thiếu mốc hoặc có mốc sai, không coi chúng là đúng hạn.
+- **Khi không đạt:** Cảnh báo, không chặn pipeline. Đề xuất thông báo Data Operations và yêu cầu khoanh vùng ngày hoặc lô bị ảnh hưởng trong 4 giờ kể từ cảnh báo. Đây là hạn khoanh vùng, không phải hạn khắc phục. Owner nghiệp vụ xác nhận mục tiêu và thời hạn phản hồi trước khi áp dụng.
 
 ## Phân biệt lỗi và nghi vấn
 
