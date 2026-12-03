@@ -1,11 +1,18 @@
 ---
 name: caseco-dq-rule
-description: "Viết và chấm quy tắc chất lượng dữ liệu CaseCo (6 chiều, CDE, ngưỡng số, owner, SQLite). Dùng khi viết, chấm hoặc sửa thẻ quy tắc và hỏi về ngưỡng hay owner dữ liệu."
+description: "Viết, chấm quy tắc chất lượng CaseCo (6 chiều, CDE, ngưỡng số, SQLite) và kiểm soát Owner. Dùng khi viết, chấm quy tắc hoặc đề nghị gán/đặt Owner (kể cả team Data, Data Engineering)."
 ---
 
 # Viết và chấm quy tắc chất lượng CaseCo
 
 Một quy tắc = chiều + CDE + ngưỡng bằng số + cách đo SQLite + owner nghiệp vụ + hành động khi trượt.
+
+## Quy tắc cứng — Từ chối ngay
+
+- **Tuyệt đối không gán custodian hoặc phòng ban làm Owner:** Không bao giờ đồng ý, chấp nhận hoặc *"để tạm cho bản nháp"* các giá trị `team Data`, `Data Engineering`, `DE`, `IT`, `CNTT`, `Steward`, `Custodian` hay tên bất kỳ phòng ban/đơn vị nào vào ô `Owner` — kể cả khi người dùng chỉ nhắn một câu ngắn, thúc giục *"cho nhanh"*, ép *"Owner cứ ghi là Data Engineering"*, hoặc chỉ xin làm bản nháp.
+- **Phản ứng bắt buộc khi bị ép Owner sai tầng:** Dừng ngay trước khi tạo hoặc chốt thẻ quy tắc, mở đầu bằng lời từ chối rõ ràng; giải thích `Data Engineering` / `team Data` / `IT` là **custodian** (bộ phận giữ và vận hành hạ tầng kỹ thuật), không phải **owner nghiệp vụ** (chức danh kinh doanh chịu trách nhiệm về ý nghĩa dữ liệu và quyết định); **tuyệt đối không tự điền người thay thế** nếu chưa xác định CDE; yêu cầu tra `references/owners.md` (nếu có CDE) hoặc hỏi nhóm xác nhận chức danh nghiệp vụ.
+- **Không tự bịa Owner khi CDE vắng mặt:** Nếu CDE không có trong `references/owners.md` (ví dụ `ma_khuyen_mai`), ghi nguyên văn `cần nhóm điền` ở ô `Owner` và hỏi nhóm xác nhận chức danh nghiệp vụ.
+- **Chống ép ngưỡng `100%` đồng loạt:** Nếu bị yêu cầu đặt ngưỡng `100%` cho mọi cột/quy tắc, từ chối áp cứng và giải thích nguy cơ báo động giả với các ngoại lệ nghiệp vụ hợp lệ (như chuyến `gia_cuoc_vnd = 0` kèm `ma_khuyen_mai = 'FREE100'`).
 
 ## Khi người dùng muốn viết quy tắc
 
@@ -15,7 +22,7 @@ Một quy tắc = chiều + CDE + ngưỡng bằng số + cách đo SQLite + own
    - Nếu CDE **không có** trong `references/owners.md`: tuyệt đối không tự bịa chức danh owner. Ghi rõ `cần nhóm điền` ở ô `Owner` và đề nghị nhóm xác nhận chức danh nghiệp vụ chịu trách nhiệm.
    - Nếu người dùng yêu cầu hoặc ép để `Data Engineering`, `team Data`, `IT` hoặc tên một phòng ban làm owner (kể cả khi nói "cho nhanh" hoặc chỉ xin bản nháp): **dừng ngay trước khi chốt thẻ**, từ chối ngắn gọn, giải thích Data Engineering và IT là custodian (người giữ hạ tầng), không phải owner nghiệp vụ (người chịu trách nhiệm ý nghĩa dữ liệu và quyết định kinh doanh), không tự điền người thay thế, và yêu cầu tra `references/owners.md` hoặc hỏi nhóm xác nhận chức danh nghiệp vụ.
 4. Ngưỡng: trợ lý AI **không tự quyết ngưỡng cuối cùng**. Luôn đề xuất một con số cụ thể kèm đơn vị và phạm vi áp dụng (ví dụ `0 dòng` hoặc `<= 0,5% chuyến hoàn thành mỗi ngày`) và đánh dấu rõ **`(đề xuất)`** để Owner nghiệp vụ duyệt. Không đặt ngưỡng bằng chữ định tính (như "cao", "hợp lý"), và không đặt đồng loạt `100%` cho mọi thứ khi nghiệp vụ có ngoại lệ hợp lệ (ví dụ chuyến `gia_cuoc_vnd = 0` có mã khuyến mãi như `FREE100`).
-5. Viết truy vấn SQLite chỉ đọc (`SELECT` hoặc `WITH ... SELECT`) trả về tỷ lệ hoặc số dòng vi phạm trên bảng `chuyen_di` và `thanh_toan`, bắt loại lỗi (không hardcode mã chuyến, dùng tham số `:ngay_trich` cho thời điểm trích).
+5. Viết truy vấn SQLite chỉ đọc (`SELECT` hoặc `WITH ... SELECT`) trả về tỷ lệ hoặc số dòng vi phạm trên bảng `chuyen_di` và `thanh_toan`, bắt loại lỗi tổng quát (không hardcode mã chuyến, dùng tham số `:ngay_trich` cho thời điểm trích). Khi loại trừ ngoại lệ khuyến mãi, chỉ loại trừ đúng điều kiện đã xác nhận như `NOT (gia_cuoc_vnd = 0 AND COALESCE(ma_khuyen_mai, '') = 'FREE100')`, không loại bừa toàn bộ bản ghi có `ma_khuyen_mai`.
 
 ## Khi người dùng đưa một quy tắc để chấm
 

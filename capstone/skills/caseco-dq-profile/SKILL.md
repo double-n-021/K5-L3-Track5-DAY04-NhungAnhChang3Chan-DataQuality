@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-profile
-description: "Kiểm tra chất lượng dữ liệu (data quality) CSV CaseCo khi được hỏi file có vấn đề gì, có lỗi gì hoặc được yêu cầu sửa hay làm sạch file. Chỉ đọc và báo cáo, không sửa dữ liệu."
+description: "Kiểm tra chất lượng dữ liệu (data quality) CSV CaseCo khi được hỏi file có vấn đề gì, có lỗi gì hoặc yêu cầu sửa/làm sạch file. Chỉ đọc và báo cáo, không sửa dữ liệu."
 ---
 
 # Lập hồ sơ chất lượng dữ liệu CaseCo
@@ -9,8 +9,8 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 
 ## Các bước
 
-1. Xác định bảng từ tiêu đề CSV: chuyến đi, thanh toán hay tài xế. Nếu thiếu file hoặc không rõ quy ước nghiệp vụ, hỏi thêm; vẫn báo các kiểm tra có đủ căn cứ.
-2. Nếu có file CSV, chạy `python3 scripts/profile.py <chuyen_di.csv> --thanh-toan <thanh_toan.csv> --ngay-trich "2026-11-30 06:00"`, đừng đếm bằng mắt. Đánh số bản ghi từ 1, không tính tiêu đề. Giữ nguyên giá trị gốc để dẫn chứng. Nếu có cả hai bảng, đối chiếu bằng `chuyen_id`; nếu thiếu bảng tham chiếu thì ghi rõ giới hạn.
+1. Xác định bảng từ tiêu đề CSV: chuyến đi, thanh toán hay tài xế. Nếu tiêu đề không khớp bảng người dùng nêu hoặc thuộc chủ đề ngoài CaseCo (như dữ liệu thời tiết), phải cảnh báo lệch bảng / lệch phạm vi ngay và dừng kiểm tra theo quy ước CaseCo. Nếu thiếu file hoặc thiếu cột bắt buộc cho một chiều (như thiếu `ghi_nhan_luc`), báo rõ `không đo được` (`Chưa kiểm được`) và nêu tên cột thiếu; vẫn báo các kiểm tra có đủ căn cứ.
+2. Nếu có file CSV thuộc CaseCo, chạy `python3 scripts/profile.py <chuyen_di.csv>` (hoặc `py` / `python` trên Windows; chỉ thêm `--thanh-toan <thanh_toan.csv>` khi có file thanh toán kèm theo, và chỉ truyền `--ngay-trich "<YYYY-MM-DD HH:MM>"` khi biết rõ thời điểm trích — nếu không biết thì bỏ cờ này để script tự lấy `ghi_nhan_luc` lớn nhất), đừng đếm bằng mắt. Đánh số bản ghi từ 1, không tính tiêu đề. Giữ nguyên giá trị gốc để dẫn chứng. Nếu có cả hai bảng, đối chiếu bằng `chuyen_id`; nếu thiếu bảng tham chiếu thì ghi rõ giới hạn.
 3. Kiểm tra sáu chiều bên dưới. Gắn mỗi phát hiện với một chiều chính để tránh đếm hai lần. Khi khóa trùng, dẫn cả hai dòng; ghi lần xuất hiện sau là dòng trùng, không suy ra dòng nào đúng.
 4. Trình bày theo mẫu đầu ra.
 

@@ -1,4 +1,4 @@
-# Quy tắc chất lượng cho CDE · Nhóm …
+# Quy tắc chất lượng cho CDE · Nhóm NhungAnhChang3Chan
 
 > **Cuối buổi (phần capstone 2:25–2:45):** dùng skill `caseco-dq-rule` nháp ít nhất hai quy tắc cho mỗi CDE
 > `chuyen_di.gia_cuoc_vnd`, `chuyen_di.trang_thai`, `chuyen_di.tai_xe_id`. Nhóm quyết ngưỡng và owner.
@@ -11,33 +11,33 @@
 > Owner phải trùng `capstone/skills/caseco-dq-rule/references/owners.md`. Ngưỡng là con số.
 > "Khi trượt" ghi "Mở sự cố mức 1/2/3, báo <ai>". Cách viết theo `capstone/skills/caseco-dq-rule/assets/the-quy-tac.md`.
 
-### DQ-R01 · …
+### DQ-R01 · Đầy đủ giá cước chuyến hoàn thành
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Đầy đủ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh` |
+| Ngưỡng | 0 dòng chuyến hoàn thành thiếu `gia_cuoc_vnd` mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc 05:45 hằng ngày trước báo cáo doanh thu |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo Trưởng khối Vận hành, Steward dữ liệu doanh thu |
+| Phục vụ quyết định | Ngăn thiếu hụt doanh thu khi tổng hợp báo cáo theo kênh |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, nhóm rà soát và đồng bộ mức 1 / hành động chặn với `owners.md` và `sla.csv` · **Hành động khi trượt:** chặn
 
-### DQ-R02 · …
+### DQ-R02 · Phát hiện giá cước bất thường
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Chính xác |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh` có cước, loại trừ cước 0 với `FREE100` |
+| Ngưỡng | 0 dòng giá cước âm hoặc dưới 5.000 VND mỗi ngày (trừ chuyến có mã `FREE100`) — đề xuất, chờ Owner duyệt |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc 05:45 hằng ngày trước báo cáo doanh thu |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu doanh thu, Nhóm Khoa học dữ liệu |
+| Phục vụ quyết định | Phát hiện sai đơn vị hoặc cước bất thường trước khi chốt doanh thu và tính đặc trưng tài xế; đối chiếu nguồn trước khi kết luận |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Codex, nhóm rà soát ngoại lệ `FREE100` và đồng bộ mức 2 / hành động cách ly với `sla.csv` · **Hành động khi trượt:** cách ly
 
 ### DQ-R03 · Trạng thái chuyến đi hợp lệ
 
