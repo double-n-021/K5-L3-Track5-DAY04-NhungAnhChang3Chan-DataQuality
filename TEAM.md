@@ -51,5 +51,5 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 ### @Jay-Gabriel
 
 - **Họ và tên · MSSV:** Trần Gia Bảo · 2A202603914
-- **Phần tôi đã đóng góp:** (cập nhật sau khi hoàn thành Gói Member D)
-- **Điều tôi học được:** (cập nhật sau buổi học và trước Ngày 5)
+- **Phần tôi đã đóng góp:** Tích hợp `scripts/profile.py` vào `caseco-dq-profile`, hoàn thiện kiểm thử `P2–P4`, `R1–R4`, thực hiện Red-team + vá `SKILL.md` và lập báo cáo `ngay-04/lab-4-skill-off.md` (mốc cuối buổi); phụ trách Gói 4 gồm `capstone/chat-luong/lineage-cot.md`, `capstone/van-hanh/charter-v0.md` và `capstone/van-hanh/muc-truong-thanh.md` (mốc trước Ngày 5).
+- **Điều tôi học được:** Hướng dẫn bằng chữ của AI giỏi phán đoán ranh giới nghiệp vụ (`FREE100`, từ chối sửa CSV, không bịa Owner), còn script Python đảm bảo tính chính xác và lặp lại 100% khi đếm lỗi trên hàng trăm dòng; ngoài ra các cạnh `INDIRECT` (`FILTER`, `CONDITIONAL`) là nơi lỗi dữ liệu làm sai báo cáo và mô hình ML âm thầm nhất dù pipeline vẫn chạy xanh.
